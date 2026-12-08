@@ -1,0 +1,22 @@
+@theme {
+    --font-heading: 'Manrope', sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+}
+
+:root {
+    --navy: #082f59;
+    --navy-2: #0a3e72;
+    --blue: #0b68c4;
+    --blue-bright: #1687d8;
+    --sky: #dff3ff;
+    --sky-soft: #eff8fd;
+    --page: #f5f9fc;
+    --white: #fff;
+    --ink: #102d47;
+    --muted: #70879a;
+    --line: #dce8f0;
+    --orange: #d77b28;
+    --orange-soft: #fff1e3;
+    --green: #16856b;
+    --green-soft: #e6f6f1;
+}

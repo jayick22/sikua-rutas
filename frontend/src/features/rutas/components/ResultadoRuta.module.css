@@ -1,0 +1,497 @@
+.tarjeta {
+    padding: 26px 30px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 0 7px 22px rgb(8 47 89 / 5%);
+}
+
+.encabezado {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.encabezado h3 {
+    margin: 0;
+    color: var(--ink);
+    font: 700 22px var(--font-heading);
+    letter-spacing: -.025em;
+}
+
+.nombreRuta {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.actualizacion {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    padding-top: 4px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.actualizacion>span:first-child {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 26px;
+    overflow: hidden;
+    border-radius: 14px;
+    color: white;
+    background: var(--navy-2);
+    box-shadow: 0 12px 25px rgb(8 47 89 / 14%);
+}
+
+.datoResumen {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 78px;
+    padding: 14px 20px;
+}
+
+.datoResumen+.datoResumen {
+    border-left: 1px solid rgb(255 255 255 / 16%);
+}
+
+.iconoResumen {
+    color: #8bd3f5;
+}
+
+.textoResumen {
+    display: grid;
+    gap: 4px;
+}
+
+.textoResumen>strong {
+    color: white;
+    font: 700 15px var(--font-heading);
+}
+
+.textoResumen>span {
+    color: #c7dfef;
+    font-size: 10px;
+}
+
+.textoResumen>.tiempoPendiente {
+    font: 600 12px var(--font-body);
+}
+
+.recorrido {
+    position: relative;
+    display: grid;
+    gap: 0;
+}
+
+.recorrido::before {
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 7px;
+    width: 1px;
+    background: #9bcfeb;
+    content: '';
+}
+
+.parada {
+    position: relative;
+    display: grid;
+    grid-template-columns: 16px minmax(0, max-content) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 32px;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.nodo {
+    z-index: 1;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #8ec9e9;
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.nodoPrincipal {
+    border-color: #f4c38e;
+    background: var(--orange);
+    box-shadow: 0 0 0 5px var(--orange-soft);
+}
+
+.etiquetaParada {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.etapa {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    column-gap: 12px;
+}
+
+.nodoTramo {
+    z-index: 1;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.detalleTramo {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: minmax(130px, 1fr) minmax(150px, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    min-height: 112px;
+    padding: 16px 0;
+}
+
+.infoDistancia {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--blue);
+}
+
+.infoDistancia>span {
+    display: grid;
+    gap: 4px;
+}
+
+.infoDistancia strong {
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.infoDistancia small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.infoMedios {
+    display: grid;
+    gap: 5px;
+}
+
+.infoMedios>span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.infoMedios strong {
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.condicion {
+    max-width: 160px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.condicionTransitable {
+    color: #08745d;
+    background: var(--green-soft);
+}
+
+.condicionPrecaucion {
+    color: #a95512;
+    background: var(--orange-soft);
+}
+
+.condicionRiesgo {
+    color: #8f3d26;
+    background: #fbe9e4;
+}
+
+.condicionNeutral {
+    color: var(--ink);
+    background: var(--sky-soft);
+}
+
+.paradaDestino {
+    grid-column: 1 / -1;
+    min-height: 34px;
+    margin-bottom: 4px;
+}
+
+.detalleExpandible {
+    grid-column: 1 / -1;
+    align-self: start;
+    margin-top: -8px;
+    border-top: 1px solid var(--line);
+}
+
+.botonDetalle {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    color: var(--blue);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    list-style: none;
+}
+
+.botonDetalle::-webkit-details-marker {
+    display: none;
+}
+
+.iconoDetalle {
+    transition: transform 180ms ease;
+}
+
+.detalleExpandible[open] .iconoDetalle {
+    transform: rotate(180deg);
+}
+
+.contenidoDetalle {
+    display: grid;
+    gap: 18px;
+    padding: 8px 0 18px;
+}
+
+.encabezadoDetalle p {
+    margin: 0 0 5px;
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .15em;
+}
+
+.encabezadoDetalle h4 {
+    margin: 0;
+    color: var(--ink);
+    font: 600 17px var(--font-heading);
+}
+
+.tarjetasDetalle {
+    display: grid;
+    gap: 12px;
+}
+
+.filaDatosDetalle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.datoDetalle {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.datoDetalle strong {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.datoDetalle small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+
+.filaDatoCompleto .datoDetalle {
+    grid-column: 1 / -1;
+}
+
+.observacionesDetalle {
+    display: grid;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.observacionesDetalle h5 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.observacionesDetalle p {
+    margin: 0;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+    .filaDatosDetalle {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.textoDato small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.textoDato strong {
+    color: var(--ink);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.seccionEtiquetas {
+    display: grid;
+    gap: 8px;
+}
+
+.seccionEtiquetas h5,
+.observacionesDetalle h5 {
+    margin: 0;
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.listaEtiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiquetaDetalle {
+    padding: 8px 12px;
+    border-radius: 9px;
+    color: var(--blue);
+    background: var(--sky-soft);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.textoSinDato {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.observacionesDetalle {
+    padding: 12px 14px;
+    border-left: 3px solid var(--blue);
+    border-radius: 0 9px 9px 0;
+    background: #f3f8fc;
+}
+
+.observacionesDetalle p {
+    margin: 7px 0 0;
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+    .tarjetasDetalle {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .tarjeta {
+        padding: 20px 18px;
+    }
+
+    .encabezado {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .detalleTramo {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        min-height: 106px;
+    }
+
+    .infoMedios {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .condicion {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 520px) {
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .datoResumen {
+        min-height: 64px;
+        padding: 10px 14px;
+    }
+
+    .datoResumen+.datoResumen {
+        border-top: 1px solid rgb(255 255 255 / 16%);
+        border-left: 0;
+    }
+
+    .detalleTramo {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 18px 0;
+    }
+
+    .infoMedios {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .condicion {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: start;
+    }
+}

@@ -1,0 +1,303 @@
+.hero {
+    min-height: 330px;
+    padding: 42px 46px;
+    overflow: hidden;
+    border-radius: 24px;
+    color: var(--white);
+    background: linear-gradient(125deg, var(--navy), #0d66b5 72%, #168bd2);
+    box-shadow: 0 22px 50px rgb(8 47 89 / 14%);
+}
+
+.eyebrow {
+    margin: 0 0 9px;
+    color: #9cdbff;
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .17em;
+}
+
+.hero h1 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 49px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+}
+
+.description {
+    max-width: 540px;
+    margin: 12px 0 0;
+    color: #d2e7f5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.busqueda {
+    margin-top: 30px;
+    padding: 10px;
+    border-radius: 18px;
+    color: var(--ink);
+    background: white;
+    box-shadow: 0 14px 30px rgb(8 47 89 / 18%);
+}
+
+.busqueda>p {
+    margin: 8px 12px;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+.busquedaContenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 174px;
+    align-items: center;
+    min-height: 66px;
+}
+
+.campo {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 5px 18px;
+}
+
+
+.marcador {
+    width: 14px;
+    height: 14px;
+    border: 3px solid;
+    border-radius: 50%;
+}
+
+.marcadorOrigen {
+    border-color: var(--blue);
+}
+
+.marcadorDestino {
+    border-color: var(--orange);
+}
+
+.campoTexto {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+}
+
+.campoEtiqueta {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.campo select {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 24px 4px 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--ink);
+    background: transparent;
+    font: 600 15px var(--font-body);
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.campo select:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+@supports (appearance: base-select) {
+
+    .campo select,
+    .campo select::picker(select) {
+        appearance: base-select;
+    }
+
+    .campo select {
+        width: 100%;
+        min-width: 0;
+        padding: 4px 24px 4px 0;
+        border: 0;
+        border-radius: 0;
+        color: var(--ink);
+        background: transparent;
+        font: 600 15px var(--font-body);
+        text-overflow: ellipsis;
+        cursor: pointer;
+    }
+
+
+
+    .campo select::picker-icon {
+        color: var(--muted);
+        transition: rotate 160ms ease;
+    }
+
+    .campo select:open::picker-icon {
+        rotate: 180deg;
+    }
+
+    .campo select::picker(select) {
+        top: calc(anchor(bottom) + 6px);
+        left: anchor(left);
+        width: anchor-size(width);
+        max-height: 280px;
+        overflow: auto;
+        padding: 5px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        background: var(--white);
+        box-shadow: 0 14px 30px rgb(8 47 89 / 16%);
+    }
+
+    .campo select option {
+        min-height: 42px;
+        padding: 10px 12px;
+        border-radius: 7px;
+        background: var(--white);
+    }
+
+    .campo select option:hover,
+    .campo select option:focus {
+        background: var(--sky-soft);
+    }
+
+    .campo select option:checked {
+        color: var(--blue);
+        font-weight: 700;
+    }
+
+    .campo select option::checkmark {
+        color: var(--blue);
+    }
+}
+
+.campo select:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+.botonBuscar {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 11px;
+    color: white;
+    background: var(--blue);
+    font: 700 13px var(--font-body);
+    box-shadow: 0 8px 18px rgb(11 104 196 / 22%);
+}
+
+.botonBuscar:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.error {
+    color: #ffe2d5;
+}
+
+.resultados {
+    display: grid;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.encabezadoResultados {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.encabezadoResultados h2 {
+    margin: 0;
+    color: var(--ink);
+    font: 700 20px var(--font-heading);
+}
+
+.encabezadoResultados span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.estadoConsulta,
+.errorConsulta {
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.estadoConsulta {
+    color: var(--ink);
+    background: var(--sky-soft);
+}
+
+.errorConsulta {
+    color: #7a321d;
+    background: var(--orange-soft);
+}
+
+
+@media (max-width: 700px) {
+    .busqueda {
+        padding: 8px;
+    }
+
+    .busquedaContenido {
+        grid-template-columns: 1fr;
+    }
+
+    .campo {
+        min-height: 62px;
+        padding: 8px 12px;
+    }
+
+
+    .botonBuscar {
+        min-height: 48px;
+        margin-top: 8px;
+    }
+}
+
+
+@media (max-width: 820px) {
+    .hero {
+        min-height: 300px;
+        padding: 30px 22px;
+        border-radius: 19px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 540px) {
+    .hero {
+        min-height: 320px;
+        padding: 26px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}

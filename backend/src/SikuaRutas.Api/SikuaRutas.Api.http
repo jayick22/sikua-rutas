@@ -1,0 +1,258 @@
+@HostAddress = http://localhost:5112
+@comunidadAId = 254
+@comunidadBId = 258
+@segmentoId = 69
+@rutaId = 1
+
+GET {{HostAddress}}/health
+Accept: text/plain
+
+###
+
+GET {{HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+### Crear comunidad válida
+POST {{HostAddress}}/api/comunidades
+Content-Type: application/json
+
+{
+  "nombre": "Jäkui",
+  "nombreAlternativo": "Jäkui",
+  "descripcion": "Registro de prueba",
+  "observaciones": ""
+}
+
+### Rechazar nombre vacío
+POST {{HostAddress}}/api/comunidades
+Content-Type: application/json
+
+{
+  "nombre": "   "
+}
+
+### Consultar comunidad
+GET {{HostAddress}}/api/comunidades/15
+Accept: application/json
+
+### Listar comunidades activas e inactivas
+GET {{HostAddress}}/api/comunidades
+Accept: application/json
+
+### Editar comunidad
+PUT {{HostAddress}}/api/comunidades/5
+Content-Type: application/json
+
+{
+  "nombre": "Comunidad editada",
+  "nombreAlternativo": "Nombre alternativo",
+  "descripcion": "Descripción actualizada",
+  "observaciones": "Observación actualizada"
+}
+
+### Rechazar edición con nombre vacío
+PUT {{HostAddress}}/api/comunidades/1
+Content-Type: application/json
+
+{
+  "nombre": "   "
+}
+
+### Desactivar comunidad
+DELETE {{HostAddress}}/api/comunidades/5
+
+### Buscar id inexistente
+GET {{HostAddress}}/api/comunidades/2147483647
+Accept: application/json
+
+
+### Crear comunidad con ubicación
+POST {{HostAddress}}/api/comunidades
+Content-Type: application/json
+
+{
+  "nombre": "Comunidad con ubicación",
+  "longitud": -83.4567,
+  "latitud": 9.8765
+}
+
+### Crear comunidad sin ubicación
+POST {{HostAddress}}/api/comunidades
+Content-Type: application/json
+
+{
+  "nombre": "Comunidad sin ubicación"
+}
+
+### Crear segmento (reemplaza los ids por comunidades activas existentes)
+POST {{HostAddress}}/api/segmentos
+Content-Type: application/json
+
+{
+  "comunidadA": 257,
+  "comunidadB": 258,
+  "distanciaKm": 3.125,
+  "tipoCamino": "Sendero",
+  "mediosTransporte": ["A pie", "Moto"],
+  "dificultad": "Media",
+  "condicionActual": "Regular",
+  "caracteristicas": ["Puente"],
+  "observaciones": "Petición de prueba",
+  "geometria": {
+    "type": "LineString",
+    "coordinates": [[-83.4567, 9.8765], [-83.4500, 9.8800]]
+  }
+}
+
+### Listar segmentos
+GET {{HostAddress}}/api/segmentos
+Accept: application/json
+
+### Obtener segmento por id
+GET {{HostAddress}}/api/segmentos/{{segmentoId}}
+Accept: application/json
+
+### Editar segmento
+PUT {{HostAddress}}/api/segmentos/{{segmentoId}}
+Content-Type: application/json
+
+{
+  "comunidadA": {{comunidadAId}},
+  "comunidadB": {{comunidadBId}},
+  "distanciaKm": 3.250,
+  "tipoCamino": "Lastre",
+  "mediosTransporte": ["4x4", "Moto"],
+  "dificultad": "Alta",
+  "condicionActual": "Mala",
+  "caracteristicas": ["Cruce de río", "Zona de barro"],
+  "observaciones": "Actualizado desde el archivo HTTP"
+}
+
+### Rechazar segmento con distancia inválida
+POST {{HostAddress}}/api/segmentos
+Content-Type: application/json
+
+{
+  "comunidadA": {{comunidadAId}},
+  "comunidadB": {{comunidadBId}},
+  "distanciaKm": 0,
+  "tipoCamino": "Sendero",
+  "mediosTransporte": ["A pie"]
+}
+
+### Rechazar el mismo par de comunidades invertido cuando ya existe un segmento activo
+POST {{HostAddress}}/api/segmentos
+Content-Type: application/json
+
+{
+  "comunidadA": {{comunidadBId}},
+  "comunidadB": {{comunidadAId}},
+  "distanciaKm": 2,
+  "tipoCamino": "Sendero",
+  "mediosTransporte": ["A pie"]
+}
+
+### Desactivar segmento (cambia el id por el registro que quieras desactivar)
+DELETE {{HostAddress}}/api/segmentos/{{segmentoId}}
+
+### Consultar segmento inexistente
+GET {{HostAddress}}/api/segmentos/2147483647
+Accept: application/json
+
+### Crear ruta (el segmento debe conectar comunidadA con comunidadB en sentido A_B)
+POST {{HostAddress}}/api/rutas
+Content-Type: application/json
+
+{
+  "comunidadOrigen": {{comunidadAId}},
+  "comunidadDestino": {{comunidadBId}},
+  "nombrePersonalizado": "Ruta de prueba",
+  "descripcion": "Ruta creada desde el archivo HTTP",
+  "observaciones": "",
+  "esPrincipal": true,
+  "segmentos": [
+    { "idSegmento": 70, "orden": 1, "sentido": "A_B" },
+    { "idSegmento": 71, "orden": 2, "sentido": "A_B" },
+    { "idSegmento": 72, "orden": 3, "sentido": "A_B" },
+    { "idSegmento": 73, "orden": 4, "sentido": "A_B" }
+  ]
+}
+
+### Listar rutas (incluye activas e inactivas)
+GET {{HostAddress}}/api/rutas
+Accept: application/json
+
+### Obtener ruta por id
+GET {{HostAddress}}/api/rutas/{{rutaId}}
+Accept: application/json
+
+### Buscar rutas en el sentido exacto comunidadA → comunidadB
+GET {{HostAddress}}/api/rutas/buscar?origen={{comunidadAId}}&destino={{comunidadBId}}
+Accept: application/json
+
+### Buscar en sentido inverso (no devuelve rutas registradas solo en el sentido directo)
+GET {{HostAddress}}/api/rutas/buscar?origen={{comunidadBId}}&destino={{comunidadAId}}
+Accept: application/json
+
+### Editar ruta y su composición ordenada
+PUT {{HostAddress}}/api/rutas/{{rutaId}}
+Content-Type: application/json
+
+{
+  "comunidadOrigen": {{comunidadAId}},
+  "comunidadDestino": {{comunidadBId}},
+  "nombrePersonalizado": "Ruta actualizada",
+  "descripcion": "Descripción actualizada",
+  "observaciones": "",
+  "esPrincipal": true,
+  "segmentos": [
+    { "idSegmento": {{segmentoId}}, "orden": 1, "sentido": "A_B" }
+  ]
+}
+
+### Rechazar ruta sin segmentos
+POST {{HostAddress}}/api/rutas
+Content-Type: application/json
+
+{
+  "comunidadOrigen": {{comunidadAId}},
+  "comunidadDestino": {{comunidadBId}},
+  "esPrincipal": false,
+  "segmentos": []
+}
+
+### Desactivar ruta lógicamente
+DELETE {{HostAddress}}/api/rutas/{{rutaId}}
+
+### Consultar ruta inexistente
+GET {{HostAddress}}/api/rutas/2147483647
+Accept: application/json
+
+### Rechazar ubicación incompleta
+POST {{HostAddress}}/api/comunidades
+Content-Type: application/json
+
+{
+  "nombre": "Coordenada incompleta",
+  "longitud": -83.4567
+}
+
+### Editar ubicación de una comunidad existente
+PUT {{HostAddress}}/api/comunidades/1
+Content-Type: application/json
+
+{
+  "nombre": "Comunidad con ubicación editada",
+  "longitud": -83.4567,
+  "latitud": 9.8765
+}
+
+### Limpiar ubicación mediante PUT
+PUT {{HostAddress}}/api/comunidades/1
+Content-Type: application/json
+
+{
+  "nombre": "Comunidad sin ubicación"
+}

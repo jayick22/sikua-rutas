@@ -1,0 +1,53 @@
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+}
+
+.mark {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    color: var(--navy);
+    background: var(--white);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.mark::after {
+    width: 35px;
+    height: 16px;
+    position: absolute;
+    right: -13px;
+    bottom: -8px;
+    border-radius: 50%;
+    background: var(--orange);
+    content: '';
+    transform: rotate(-20deg);
+}
+
+.name strong,
+.name small {
+    display: block;
+}
+
+.name strong {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    line-height: 1;
+}
+
+.name small {
+    margin-top: 5px;
+    color: #9cdbff;
+    font-family: var(--font-heading);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .32em;
+}
